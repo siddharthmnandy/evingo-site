@@ -698,8 +698,8 @@ footer{padding:110px 0 36px}
         <p>Evingo is designed around off-the-shelf mini-PC parts, so units can be built, repaired and upgraded without custom electronics.</p>
       </div>
       <div class="kit-table fade" role="table" aria-label="Estimated parts cost">
-        <div class="kr" role="row"><span role="cell"><b>Mainboard &amp; processor</b><small>Mini-PC board with a Ryzen 7 8845HS-class laptop chip, cooler and power adapter</small></span><em role="cell">~$500</em></div>
-        <div class="kr" role="row"><span role="cell"><b>Memory</b><small>32 GB DDR5 laptop memory (SO-DIMM)</small></span><em role="cell">$400–500</em></div>
+        <div class="kr" role="row"><span role="cell"><b>Mainboard, processor &amp; GPU</b><small>Mini-PC board with a Ryzen 7 8845HS-class chip. The GPU (Radeon 780M) and AI engine (NPU) are built into the processor, so they're included in this price. Cooler and power adapter included too.</small></span><em role="cell">~$500</em></div>
+        <div class="kr" role="row"><span role="cell"><b>Memory</b><small>32 GB DDR5 laptop memory (SO-DIMM), shared by the CPU and GPU</small></span><em role="cell">$400–500</em></div>
         <div class="kr" role="row"><span role="cell"><b>Storage</b><small>1 TB M.2 NVMe SSD, where records stay</small></span><em role="cell">$160–250</em></div>
         <div class="kr" role="row"><span role="cell"><b>Case &amp; front</b><small>Aluminium case, glass display, light ring (small-batch estimate)</small></span><em role="cell">$100–200</em></div>
         <div class="kr total" role="row"><span role="cell"><b>Estimated hardware cost</b><small>Canadian dollars</small></span><em role="cell">$1,150–1,450</em></div>
@@ -1424,7 +1424,8 @@ const BD=[
   ["memory",[.25,.08,0],"Memory","Standard DDR5 laptop memory"],
   ["power",[0,.1,0],"Power input","External adapter, like a laptop"],
   ["storage",[0,.006,.25],"On-site storage","Standard M.2 SSD, data stays here"],
-  ["board",[-.45,.017,.3],"Mainboard","Standard mini-PC board, laptop-class chip"],
+  ["board",[.06,.03,-.22],"Processor & GPU","CPU, Radeon 780M graphics and AI engine on one chip"],
+  ["board",[-.45,.017,.3],"Mainboard","Standard mini-PC board"],
   ["base",[.7,.08,.3],"Base & light ring","Soft teal ring shows it's on"]
 ];
 BD.forEach((b,i)=>{ const el=document.createElement("div"); el.className="bl"; el.innerHTML='<span class="num">'+String(i+1).padStart(2,"0")+'</span><b>'+b[2]+'</b><small>'+b[3]+'</small>'; bdLabels.append(el); b.el=el;
@@ -1503,6 +1504,7 @@ const HS=[
   {m:1,part:"memory",at:[.2,.08,0],t:"Memory",x:"Standard DDR5 laptop memory, 32 GB in the reference build. Easy to buy and replace."},
   {m:1,part:"storage",at:[0,.006,.2],t:"On-site storage",x:"A standard M.2 SSD. Appointment records and call notes are designed to stay here, in your office."},
   {m:1,part:"power",at:[0,.1,0],t:"Power input",x:"Power comes from an external adapter, like a laptop charger. Nothing high-voltage inside the case."},
+  {m:1,part:"board",at:[.06,.03,-.22],t:"Processor & GPU",x:"The GPU is built into the processor: Radeon 780M graphics plus an AI engine (NPU), on the same chip as the CPU. It runs Eva's speech and language models on site, sharing the 32 GB of memory, so no separate graphics card is needed. It sits under the copper cold plate, so the heat pipes cool the CPU and GPU together."},
   {m:1,part:"board",at:[-.42,.017,.3],t:"Mainboard",x:"A standard mini-PC mainboard with a laptop-class processor that can run AI on its own. Layout shown is a concept."}
 ];
 let mode=0, viewKey="three";
